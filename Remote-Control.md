@@ -38,18 +38,18 @@
 7. 安装 Adafruit Python Library for DC + Stepper Motor HAT
    ```
    $ git clone https://github.com/adafruit/Adafruit-Motor-HAT-Python-Library.git
-   $ cd cd Adafruit-Motor-HAT-Python-Library/
+   $ cd Adafruit-Motor-HAT-Python-Library/
    $ python setup.py install
    ```
 
 8. 安装 traitlets 模块
-   > Jetbot使用的 Motor 模块，依赖于 traitlets 模块，因此需要安装 traitlets
+   > Jetbot 使用的 Motor 模块，依赖于 traitlets 模块，因此需要安装 traitlets
    ```
    (mbot) $ pipenv install traitlets
    ```
 
 ## 2. 测试示例程序
-1. 进入项目文件夹mbot
+1. 进入项目文件夹 mbot
    ```
    (mbot) $ cd mbot/mbot
    ```
@@ -71,7 +71,7 @@
    <a href="images/mbot_gui.jpeg"><img src="images/mbot_gui.jpeg" witdh="120" height="120"></a>
 
 ## 3. 项目结构
-> 完整的网页控制程序，需要模板（template）和静态文件（static file）来生成更加丰富的网页。模板即包含程序页面的 HTML 文件，静态文件则是需要在 HTML 文件中加载的 CSS 和 JavsCript 文件，以及图片、字体文件等资源文件。默认情况下，模板文件存放在项目根目录中的 templates 文件夹中，静态文件存放在 static 文件夹下，这两个文件夹需要和包含程序实例的模块（app.py）处于同一个目录下，对应的项目结构示例如下：
+> 完整的网页控制程序，需要模板（template）和静态文件（static file）来生成更加丰富的网页。模板即包含程序页面的 HTML 文件，静态文件则是需要在 HTML 文件中加载的 CSS 和 JavsScript 文件，以及图片、字体文件等资源文件。默认情况下，模板文件存放在项目根目录中的 templates 文件夹中，静态文件存放在 static 文件夹下，这两个文件夹需要和包含程序实例的模块（app.py）处于同一个目录下，对应的项目结构示例如下：
 ```
 |--mbot/
    |--static/
@@ -79,7 +79,7 @@
          mbot_gui.css
       |--images/
       |--js/
-         jquery-3.3.1.min.js   // jQuery 资源
+         jquery-3.3.1.min.js   // jQuery 资源文件
          mbot_gui.js           // 前端 JS 文件
    |--templates/
       mbot_gui.html            // 前端模板文件
@@ -111,7 +111,7 @@
 13: # from camera_pi import Camera
 ```
 **line 3：** 加载 Flask 模块。<br>
-**line ４：** 加载 Robot 模块。Robot 模块依赖于 Motor 模块，从 [Jetbot Nano GitHub](https://github.com/NVIDIA-AI-IOT/jetbot) 下载 [robot.py](https://github.com/NVIDIA-AI-IOT/jetbot/blob/master/jetbot/robot.py) 和 [motor.py](https://github.com/NVIDIA-AI-IOT/jetbot/blob/master/jetbot/motor.py)，并将这两个文件保存在 mbot 根目录。<br>
+**line 4：** 加载 Robot 模块。Robot 模块依赖于 Motor 模块，从 [Jetbot Nano GitHub](https://github.com/NVIDIA-AI-IOT/jetbot) 下载 [robot.py](https://github.com/NVIDIA-AI-IOT/jetbot/blob/master/jetbot/robot.py) 和 [motor.py](https://github.com/NVIDIA-AI-IOT/jetbot/blob/master/jetbot/motor.py)，并将这两个文件保存在 mbot 根目录。<br>
 **line 6~13：** 加载 Camera 模块。如果使用 USB 摄像头，运行 `(mbot) $ CAMERA=opencv python3 app.py`。如果使用 Raspberry Pi 摄像头，则注释掉 7~10 行，并去掉第 13 行的注释。
 
 ```
@@ -142,9 +142,9 @@
 ```
 **line 16：** 创建 Flask 实例。<br>
 **line 18：** 创建 Robot 实例。<br>
-**line 21~23：** 注册路由（route）。在这里，`app.route()` 装饰器把根地址 `/` 和 `mbot_gui()` 函数绑定起来，当用户访问这个 URL（`http://localhost:5000/`） 时就会触发 mbot_gui() 函数。`mbot_gui()` 函数的作用就是渲染模板文件 mbot_gui.html，并将其显示在浏览器中。这样，我们就能在手机浏览器上看到整个控制界面。<br>
-**line 26~39：** 注册路由。不同的是，这里在 URL 规则中添加了变量部分，用 `<变量名>` 的形式表示。Flask 处理请求是会把变量传入teleop()。当用户访问 `http://localhost:5000/teleop/forward` 时就会触发 `teleop()` 函数，并将入参 `opcode` 设置为 `forward`。同理，访问 `http://localhost:5000/teleop/backward`、`http://localhost:5000/teleop/left`，都会触发函数 teleop()。<br>
-**<font color=#ff0000>视图函数 teleop() 的缺点是，只能控制 Jetbot 朝12点、3点、6点、9点钟方向前进，如果我想叫 Jetbot 朝右前方45°（2点钟方向）前进，则无法做到。后续我们会改进这个问题。</font>**
+**line 21~23：** 注册路由（route）。在这里，`app.route()` 装饰器把根地址 `/` 和 `mbot_gui()` 函数绑定起来，当用户访问这个 URL（`http://localhost:5000/`） 时就会触发 `mbot_gui()` 函数。`mbot_gui()` 函数的作用就是渲染模板文件 `mbot_gui.html`，并将其显示在浏览器中。这样，我们就能在手机浏览器上看到整个控制界面。<br>
+**line 26~39：** 注册路由。不同的是，这里在 URL 规则中添加了变量部分，用 `<变量名>` 的形式表示。Flask 处理请求是会把变量传入 `teleop()`。当用户访问 `http://localhost:5000/teleop/forward` 时就会触发 `teleop()` 函数，并将入参 `opcode` 设置为 `forward`。同理，访问 `http://localhost:5000/teleop/backward`、`http://localhost:5000/teleop/left`，都会触发函数 `teleop()`。<br>
+**视图函数 teleop() 的缺点是，只能控制 Jetbot 朝12点、3点、6点、9点钟方向前进，如果我想叫 Jetbot 朝右前方45°（2点钟方向）前进，则无法做到。后续我们会改进这个问题。**
 
 ```
 def gen(camera):
@@ -161,7 +161,7 @@ def gen(camera):
 53:     return Response(gen(Camera()),
 54:                     mimetype='multipart/x-mixed-replace; boundary=frame')
 ```
-这部分的说明请参考下面两篇文章，非常的棒：
+这部分的说明请参考下面两篇文章，讲的非常的棒：
 * [Video Streaming with Flask](https://blog.miguelgrinberg.com/post/video-streaming-with-flask)
 * [Flask Video Streaming Revisited](https://blog.miguelgrinberg.com/post/flask-video-streaming-revisited)
 
@@ -169,7 +169,7 @@ def gen(camera):
 57: if __name__ == '__main__':
 58:     app.run(host='0.0.0.0', port=5000, threaded=True)
 ```
-设置 host='0.0.0.0'，这会让服务器监听所有外部请求。这样局域网内的其他用户就能通过 Jebtot 的 IP 地址访问你的程序就，假设你的 Jebot IP 地址为 192.168.0.106。当局域网内的其他用户访问 `http://192.168.0.106:5000` 时，就会看到浏览器里显示的控制界面。
+设置 `host='0.0.0.0'`，这会让服务器监听所有外部请求。这样局域网内的其他用户就能通过 Jebtot 的 IP 地址访问你的程序，假设你的 Jebot IP 地址为 192.168.0.106，当局域网内的其他用户访问 `http://192.168.0.106:5000` 时，就会看到浏览器里显示的控制界面。
 
 
 ### 4.2. [mbot_gui.html](https://github.com/mayuanjason/mbot/blob/master/mbot/templates/mbot_gui.html)
@@ -205,7 +205,7 @@ def gen(camera):
 38:      </tr>   
 39: </table>
 ```
-在控制网页上创建五个按钮：forward、left、stop、right、backward，分别用于控制 Jetbot 前进、左转、停止、右转、后退。
+在控制界面上创建五个按钮：forward、left、stop、right、backward，分别用于控制 Jetbot 前进、左转、停止、右转、后退。
 
 ### 4.3. [mbot_gui.js](https://github.com/mayuanjason/mbot/blob/master/mbot/static/js/mbot_gui.js)
 ```
@@ -247,13 +247,13 @@ def gen(camera):
 35: })
 ```
 我们在代码最外层创建了一个 $(function() {...}) 函数，这个函数是常见的 $(document).ready(function() {...}) 函数的简写形式。这个函数用来在页面 DOM 加载完毕后执行代码，类似传统 JavaScript 中的 window.onload 方法，所以我们通常会将代码包装在这个函数中。美元符号是 jQuery 的简写，我们通过它来调用 jQuery 提供的多个方案，所以 $.ajax() 等同于 jQuery.ajax()。<br>
-在$(function(){...})中，$('#forward')被称为选择器，我们在括号中传入目标元素的id、class或是其他属性来定位到对应的元素，将其创建为 jQuery 对象。我们传入了“前进”按钮的 id 值（forward）以定位到“前进”按钮。在这个选择器上，我们附加了.click(function(){...})，这会为“前进”按钮注册一个单击事件处理函数，当“前进”按钮被单击时就会执行单击事件回调函数。在这个回调函数中,我们使用 $.ajax( )方法发送一个 AJAX 请求到服务器，通过 url 将目标 URL 设为“/teleop/forward”，这会触发视图函数 `teleop(forward)`，视图函数会根据传入的 `opcode` 值，进行不同的操作，这里，会调用 `robot.forward()` 使 Jetbot 前进。
+在 $(function(){...}) 中，$('#forward') 被称为选择器，我们在括号中传入目标元素的 id、class 或是其他属性来定位到对应的元素，将其创建为 jQuery 对象。我们传入了`前进`按钮的 id 值（forward）以定位到`前进`按钮。在这个选择器上，我们附加了.click(function(){...})，这会为`前进`按钮注册一个单击事件处理函数，当`前进`按钮被单击时就会执行单击事件回调函数。在这个回调函数中,我们使用 $.ajax()方法发送一个 AJAX 请求到服务器，通过 url 将目标 URL 设为 `/teleop/forward`，这会触发视图函数 `teleop(forward)`，视图函数会根据传入的 `opcode` 值，进行不同的操作，这里，会调用 `robot.forward()` 使 Jetbot 前进。
 
 ## 5. 一个更酷的网页控制程序
 ### 5.1. 测试示例程序
 1. 进入项目文件夹mbot
    ```
-   (mbot) $ cd mbot/mbot２
+   (mbot) $ cd mbot/mbot2
    ```
 
 2. 运行示例程序
@@ -281,6 +281,6 @@ def gen(camera):
 28:     robot.set_motors(float(left_speed), float(right_speed))
 29:     return '', 204
 ```
-前面有说，teleop() 只能控制 Jetbot 朝东南西北四个方向运动，我们在这个程序中，改进这个问题。<br>
-这里唯一的改动，就是删掉了视图函数 teleop()，同时新增视图函数 set_motors()，可以看到，set_motors() 通过分别设置左轮和右轮的速度，实现 Jetbot 向任意方向运行。
+前面有说，`teleop()` 只能控制 Jetbot 朝东南西北四个方向运动，我们在这个程序中，改进这个问题。<br>
+这里唯一的改动，就是删掉了视图函数 `teleop()`，同时新增视图函数 `set_motors()`，可以看到，`set_motors()` 通过分别设置左轮和右轮的速度，实现 Jetbot 向任意方向运行。
 
