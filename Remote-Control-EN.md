@@ -58,12 +58,12 @@
    (mbot) $ python3 app.py
    ```
 
-3. Viewing the Web GUI on another device on your network<br>
-   If you have tablet or mobile phone connected to the same router as Jetbot, then you should be able to open a web browser on that device and point it to the following URL:
+3. Viewing the Web GUI on another device on your network
+   > If you have tablet or mobile phone connected to the same router as Jetbot, then you should be able to open a web browser on that device and point it to the following URL:
    ```
    http://x.x.x.x:5000/
    ```
-   Where `x.x.x.x` is the IP address of Jetbot. For example, if the IP address of Jetbot is 192.168.0.106, then enter the following URL on your tablet or mobile phone:  
+   Where `x.x.x.x` is the IP address of Jetbot. For example, if the IP address of Jetbot is `192.168.0.106`, then enter the following URL on your tablet or mobile phone:  
    ```
    http://192.168.0.106:5000/
    ```
@@ -97,7 +97,7 @@
 
 ## 5. A More Advanced GUI using jQuery, jqWidgets and KineticJS
 ### 5.1. Testing the Advanced Web GUI
-1. Enter mbot directory
+1. Enter mbot2 directory
    ```
    (mbot) $ cd mbot/mbot2
    ```
@@ -111,7 +111,7 @@
    ```
    http://x.x.x.x:5000/
    ```
-   Where x.x.x.x is the IP address of Jetbot. For example, if the IP address of Jetbot is 192.168.0.106, then enter the following URL on your tablet or mobile phone:
+   Where `x.x.x.x` is the IP address of Jetbot. For example, if the IP address of Jetbot is `192.168.0.106`, then enter the following URL on your tablet or mobile phone:
    ```
    http://192.168.0.106:5000/
    ```
