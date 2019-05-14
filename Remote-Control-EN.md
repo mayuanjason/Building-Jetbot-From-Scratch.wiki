@@ -2,49 +2,39 @@
 
 ## 1. Setup Development Environment on your Jetson Nano
 > Here we use Flask to build back-end Web server, and use HTML/CSS/JavaScript to build front-end GUI.
-1. Installing Pipenv
-   ```
-   $ sudo pip3 install pipenv
-   ```
-
-2. Downloading project repo
+1. Downloading project repo
    ```
    $ git clone https://github.com/mayuanjason/mbot.git
    ```
 
-3. Creating virtual environment
+2. Installing Flask
    ```
-   $ cd mbot/
-   $ pipenv install   // Creating virtual environment
-   $ pipenv shell     // Activate virtual environment
-   ```
-
-4. Installing Flask
-   ```
-   (mbot) $ pipenv install flask
+   (mbot) $ sudo pip3 install flask
    ```
 
 5. Installing python-dotenv, for managing all the environment variables of this project
    ```
-   (mbot) $ pipenv install python-dotenv
+   (mbot) $ sudo pip3 install python-dotenv
    ```
 
 6. Installing Watchdog
    ```
-   (mbot) $ pipenv install watchdog --dev
+   (mbot) $ sudo pip3 install watchdog
    ```
 
-7. Installing Adafruit Python Library for DC + Stepper Motor HAT
+7. Installing Adafruit Python Library for DC + Stepper Motor HAT (Optinal)
+   > Adafruit-Motor-HAT-Python-Library should be already installed on Jetson Nano if you follow the guide [Getting Started With Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit)
    ```
    $ git clone https://github.com/adafruit/Adafruit-Motor-HAT-Python-Library.git
    $ cd Adafruit-Motor-HAT-Python-Library/
    $ python setup.py install
    ```
 
-8. Installing traitlets
+8. Installing traitlets (Optional)
+   > traitlets should be already installed on Jetson Nano if you follow the guide [Getting Started With Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit)<br>
    > The Motor module used by Jetbot depend on traitlets module，so we need to install traitlets module
    ```
-   (mbot) $ pipenv install traitlets
+   (mbot) $ sudo pip3 install traitlets
    ```
 
 ## 2. Testing the Simple Web GUI
