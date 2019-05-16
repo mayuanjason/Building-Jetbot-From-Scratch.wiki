@@ -1,7 +1,7 @@
 > Since the Jetbot official [Teleoperation](https://github.com/NVIDIA-AI-IOT/blob/master/notebooks/teleoperation/teleoperation.ipynb) program needs a third party Gamepad Controller to control Jetbot, so I create this project based on Flask and HTML/JavaScript, with this project, you can only use mobile phone browser to control Jetbot.
 
 ## 1. Setup Development Environment on your Jetson Nano
-> Here we use Flask to build back-end Web server, and use HTML/CSS/JavaScript to build front-end GUI.
+> Here we use Flask to build back-end Web server, and use HTML/CSS/JavaScript to build front-end Web GUI.
 1. Downloading project repo
    ```
    $ git clone https://github.com/mayuanjason/mbot.git
@@ -9,17 +9,17 @@
 
 2. Installing Flask
    ```
-   (mbot) $ sudo pip3 install flask
+   $ sudo pip3 install flask
    ```
 
 5. Installing python-dotenv, for managing all the environment variables of this project
    ```
-   (mbot) $ sudo pip3 install python-dotenv
+   $ sudo pip3 install python-dotenv
    ```
 
 6. Installing Watchdog
    ```
-   (mbot) $ sudo pip3 install watchdog
+   $ sudo pip3 install watchdog
    ```
 
 7. Installing Adafruit Python Library for DC + Stepper Motor HAT (Optinal)
@@ -31,21 +31,20 @@
    ```
 
 8. Installing traitlets (Optional)
-   > traitlets should be already installed on Jetson Nano if you follow the guide [Getting Started With Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit)<br>
-   > The Motor module used by Jetbot depend on traitlets module，so we need to install traitlets module
+   > The Motor module used by Jetbot depend on traitlets module，so we need to install traitlets module. If you follow the guide [Getting Started With Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit), traitlets should be already installed on Jetson Nano.<br>
    ```
-   (mbot) $ sudo pip3 install traitlets
+   $ sudo pip3 install traitlets
    ```
 
 ## 2. Testing the Simple Web GUI
 1. Enter mbot directory
    ```
-   (mbot) $ cd mbot/mbot
+   $ cd mbot/mbot
    ```
 
 2. Run the application
    ```
-   (mbot) $ CAMERA=jetbot python3 app.py
+   $ CAMERA=jetbot python3 app.py
    ```
 
 3. Viewing the Web GUI on another device on your network
@@ -75,9 +74,6 @@
    app.py                      // Web server
    base_camera.py              // base camera drvier
    camera_jetbot               // jetbot camera driver
-   camera_opencv.py            // USB camera driver
-   camera_pi.py                // Raspberry Pi camera driver
-   camera.py                   // camera stub file
    motor.py                    // TT motor driver
    robot.py                    // robot driver
 ```
@@ -132,12 +128,12 @@
 ```
 **line 16:** Create Flask instance.<br>
 **line 18:** Create Robot instance.<br>
-**line 21~23:** Register router. Python decorators `@app.route('/')` binds the root directory `/` and function `mbot_gui()` all together. So the function `mbot_gui()` will be triggered when customer access to the URL `http://localhost:5000/`. And function `mbot_gui()` will render the template file `mbot_gui.html`, so you can see the whole web page on your browser.<br>
-**line 26~39:** Register router. But this time, we add variable part(`<opcode>`) into the URL. Variable `<opcode>` will be passed into function `teleop()` when Flask handle request sending from customer. For example, when customer access to the URL `http://localhost:5000/teleop/forward`, function `teleop()` should be called, and `opcode` should be set to `forward`.<br>
-**There has one defect in funtion `teleop()`, this fucntion can only control Jetbot to go to 4 directions(12 o'clock, 3 o'clock, 6 o'clock and 9 o'clock), so if you want Jetbot to go 45°（2 o'clock） ahead to the right, it cannot do that. We will imporve this in the following section.**
+**line 21~23:** Register router. Python decorators `@app.route('/')` binds the root directory `/` and function `mbot_gui()` all together. So the function `mbot_gui()` will be triggered when you access to the URL `http://localhost:5000/`. And function `mbot_gui()` will render the template file `mbot_gui.html`, so you can see the whole web page on your browser.<br>
+**line 26~39:** Register router. But this time, we add variable part(`<opcode>`) into the URL. Variable `<opcode>` will be passed into function `teleop()` when Flask handle request sending from customer. For example, when you access to the URL `http://localhost:5000/teleop/forward`, function `teleop()` should be called, and `opcode` should be set to `forward`.<br>
+**There has one defect in funtion `teleop()`, this fucntion can only control Jetbot to go to 4 directions(12 o'clock, 3 o'clock, 6 o'clock and 9 o'clock), so if you want Jetbot to go 45°（2 o'clock）ahead to the right, it cannot do that. We will imporve this in the following section.**
 
 ```
-def gen(camera):
+42: def gen(camera):
 43:     """Video streaming generator function."""
 44:     while True:
 45:         frame = camera.get_frame()
@@ -172,7 +168,7 @@ If everything goes well, you should see the Web GUI on your mobile phone, then y
 11:     <img src="{{ url_for('video_feed') }}">
 12: </td>
 ```
-Refer to the above webpage.
+Refer to the above webpages.
 
 ```
 17: <table width="100%" border="0" cellpadding="0" cellspacing="0">
@@ -199,7 +195,7 @@ Refer to the above webpage.
 38:      </tr>   
 39: </table>
 ```
-Add five buttons on the Web GUI: forward、left、stop、right and backward.
+Add five buttons on the Web GUI: forward, left, stop, right and backward.
 
 ### 4.3. [mbot_gui.js](https://github.com/mayuanjason/mbot/blob/master/mbot/static/js/mbot_gui.js)
 ```
@@ -240,7 +236,7 @@ Add five buttons on the Web GUI: forward、left、stop、right and backward.
 34:     })
 35: })
 ```
-Register a single click event handler for the each button (see `.click(function(){...})`). For example, web browser will send an AJAX request to our Web server (and set URL to `/teleop/forward`) when we tapping `forward` arrow key on the tounch screen, and it will trigger function `teleop(opcode)` and set `opcode` to `forward`, and it will lead Jetbot to run forward.
+Register a single click event handler for the each button (see `.click(function(){...})`). Web browser will send an AJAX request to our Web server (and set URL to `/teleop/forward`) when we tapping `forward` arrow key on the tounch screen, and it will trigger function `teleop(opcode)` and set `opcode` to `forward`, and it will lead Jetbot to run forward.
 
 ## 5. A More Advanced GUI using jQuery, jqWidgets and KineticJS
 ### 5.1. Testing the Advanced Web GUI
