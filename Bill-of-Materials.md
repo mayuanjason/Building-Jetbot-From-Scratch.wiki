@@ -8,7 +8,7 @@
 | Motor Driver | DC-Stepper-Motor PCA9685+TB6612 | 1 | 48.00 | [Taobao](https://detail.tmall.com/item.htm?id=552654313753&spm=a1z09.2.0.0.d92a2e8d65Rt6l&_u=b26j0uk9b274) |
 | Caster ball | 1-inch diameter (25.4mm) | 1 | 3.00 | [Taobao](https://item.taobao.com/item.htm?spm=a1z09.2.0.0.d92a2e8d65Rt6l&id=590667494687&_u=b26j0uk97870) |
 | Battery | 2 x 5.1V/2.4A output, 10,000mAh | 1 | 79.00 | [Taobao](https://detail.tmall.com/item.htm?id=540269011112&spm=a1z09.2.0.0.d92a2e8d65Rt6l&_u=b26j0uk9d914) |
-| USB cable pack | Type A to Micro, right angle | 1 | 9.50 | [Taobao](https://detail.tmall.com/item.htm?id=40758913016&spm=a1z09.2.0.0.d92a2e8d65Rt6l&_u=b26j0uk9e20f) |
+| USB cable pack | Type A to Micro, 2A 大电流 | 1 | 7.90 | [Taobao](https://detail.tmall.com/item.htm?id=16184646887&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk995c1) |
 | PiOLED display |  | 1 |  | 目前没买 |
 | PiOLED header |  | 1 |  | 目前没买 |
 
@@ -38,10 +38,13 @@
 | Wheel | 65mm diameter | 2 | 5.00 x 2 | [Taobao](https://item.taobao.com/item.htm?spm=a1z09.2.0.0.d92a2e8d65Rt6l&id=590765632015&_u=b26j0uk91aa0) |
 
 ### Assembly Hardware
-|  **零件** | **规格** | **数量** | **成本** | **购买链接** |
+|  **零件** | **规格** | **数量/副** | **成本** | **购买链接** |
 | --- | --: | --: | --- | --- |
 | Adhesive pads |  | 2 |  |  |
-| M2 screw | M2x8mm, self tapping | 20 | 2.20 | [Taobao](https://detail.tmall.com/item.htm?id=26788024998&spm=a1z09.2.0.0.d92a2e8d65Rt6l&_u=b26j0uk9236e) |
+| M2 screw | M2x8mm | 20 | 4.6 | [Taobao](https://detail.tmall.com/item.htm?id=19695776737&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk9e374) |
+| M2 screw | M2x10mm | 20 | 4.80 | [Taobao](https://detail.tmall.com/item.htm?id=19695776737&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk9e374) |
+| M2 nut | M2 | 50 | 1.50 | [Taobao](https://detail.tmall.com/item.htm?id=19638592849&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk9596d) |
+| M2 washer | M2x5x1.0 | 50 | 2.00 | [Taobao](https://detail.tmall.com/item.htm?id=16746707878&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk91cad) |
 | M3 screw | M3x25mm | 4 | N/A | TT motor 自带螺丝 |
 | M3 nut |  | 4 | N/A | TT motor 自带螺母 |
 | Jumper wires |  | 4 |  |  |
