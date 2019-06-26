@@ -27,6 +27,7 @@
 ### Step 13 - Attach wide angle sensor
 <a href="images/Assy_13-1.jpg"><img src="images/Assy_13-1.jpg" witdh="240" height="240"></a>
 <a href="images/Assy_13-2.jpg"><img src="images/Assy_13-2.jpg" witdh="240" height="240"></a>
+
 从上图可以看出，160° 的广角镜头是通过不干胶粘到底板上的，时间久了，就会从底板脱落，因此最好用 [热熔胶枪](https://baike.baidu.com/item/%E7%83%AD%E7%86%94%E8%83%B6%E6%9E%AA/1815422) 将摄像头粘牢。
 
 ### Step 15 - Organize wires
