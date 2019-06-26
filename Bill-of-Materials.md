@@ -1,3 +1,13 @@
+Nvidia 官方给出的零件[购买链接](https://github.com/NVIDIA-AI-IOT/jetbot/wiki/bill-of-materials)，都是美亚或者 Adafruit，中国区的小伙伴购买比较困难，这里整理了一份自己在国内的购买链接。
+
+如果有更物美价廉的店铺，请及时告诉我。
+
+**总共消费（不包含邮费）：1671.24**。
+
+我承认，网上有现成组装好的 Jetbot 售卖，但自己组装的乐趣是无穷的。
+
+这里还要感谢 @unbug 提供的 [JetBot 中国区零件购买清单及资料汇总 WiKi](https://github.com/open-ai-robot/awesome-nvidia-jetbot/wiki)。
+
 ### Common parts
 |  **零件** | **规格** | **数量** | **成本** | **购买链接** |
 | --- | --: | --: | --- | --- |
@@ -9,8 +19,15 @@
 | Caster ball | 1-inch diameter (25.4mm) | 1 | 3.00 | [Taobao](https://item.taobao.com/item.htm?spm=a1z09.2.0.0.d92a2e8d65Rt6l&id=590667494687&_u=b26j0uk97870) |
 | Battery | 2 x 5.1V/2.4A output, 10,000mAh | 1 | 79.00 | [Taobao](https://detail.tmall.com/item.htm?id=540269011112&spm=a1z09.2.0.0.d92a2e8d65Rt6l&_u=b26j0uk9d914) |
 | USB cable pack | Type A to Micro, 2A 大电流 | 1 | 7.90 | [Taobao](https://detail.tmall.com/item.htm?id=16184646887&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk995c1) |
-| PiOLED display |  | 1 |  | 目前没买 |
-| PiOLED header |  | 1 |  | 目前没买 |
+| PiOLED display |  | 1 | 162.00 | [Taobao](https://item.taobao.com/item.htm?spm=a1z09.2.0.0.607c2e8dvzcHba&id=569861951559&_u=p26j0uk93df3) |
+| PiOLED header |  | 1 |  | 实验室有 |
+其中，针对 `USB cable pack`，有 2 点需要说明：
+1. 官方的 [USB cable pack 购买链接](https://github.com/open-ai-robot/awesome-nvidia-jetbot/wiki) ，给出的建议是选择 Right Angle（也即右对右）。我的建议是不要买 Right Angle，直接买**直头**的就好，原因在 [硬件安装](Hardware-Setup) 章节中会讲。
+2. 一定要买**支持 2A 大电流或者以上的 USB cable**，否则在跑 demo 的时候，会因为供电不足，导致 Jetson nano 断电。
+
+`PiOLED display` 只是块液晶显示屏 可买可不买（毕竟 162 元。。。），不影响 Jetbot 实际运行，但建议购买，因为可以实时显示 Jetbot 的 IP 地址，方便 SSH 登录。另外，我相信有更便宜的，供 Jetson nano/树莓派 使用的显示屏，如果有小伙伴找到，请及时告诉我。
+
+`Micro SD card`，有钱买 128GB（原因在 [软件安装](Software-Setup) 章节中会讲），没钱买 64GB。
 
 ### 3D Printed Components
 |  **零件** | **规格** | **数量** | **成本** | **购买链接** |
@@ -19,6 +36,8 @@
 | Camera Mount | [STL file](https://github.com/NVIDIA-AI-IOT/jetbot/blob/master/assets/camera_mount.stl) | 1 |  |  |
 | Caster base | [STL file - 65mm](https://github.com/NVIDIA-AI-IOT/jetbot/blob/master/assets/caster_base_65mm.stl) | 1 |  |  |
 | Caster shroud | [STL file - 65mm](https://github.com/NVIDIA-AI-IOT/jetbot/blob/master/assets/caster_shroud_65mm.stl) | 1 | 总共 130.84 | [未来工厂](http://www.wenext.cn/) |
+
+3D 打印我选择了[未来工厂](http://www.wenext.cn/)，之前打印了几次，感觉还可以。如果有小伙伴发现更好的 3D 打印服务，请及时告诉我。
 
 ### Camera
 |  **零件** | **规格** | **数量** | **成本** | **购买链接** |
@@ -38,13 +57,13 @@
 | Wheel | 65mm diameter | 2 | 5.00 x 2 | [Taobao](https://item.taobao.com/item.htm?spm=a1z09.2.0.0.d92a2e8d65Rt6l&id=590765632015&_u=b26j0uk91aa0) |
 
 ### Assembly Hardware
-|  **零件** | **规格** | **数量/副** | **成本** | **购买链接** |
-| --- | --: | --: | --- | --- |
-| Adhesive pads |  | 2 |  |  |
-| M2 screw | M2x8mm | 20 | 4.6 | [Taobao](https://detail.tmall.com/item.htm?id=19695776737&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk9e374) |
-| M2 screw | M2x10mm | 20 | 4.80 | [Taobao](https://detail.tmall.com/item.htm?id=19695776737&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk9e374) |
-| M2 nut | M2 | 50 | 1.50 | [Taobao](https://detail.tmall.com/item.htm?id=19638592849&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk9596d) |
-| M2 washer | M2x5x1.0 | 50 | 2.00 | [Taobao](https://detail.tmall.com/item.htm?id=16746707878&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk91cad) |
-| M3 screw | M3x25mm | 4 | N/A | TT motor 自带螺丝 |
-| M3 nut |  | 4 | N/A | TT motor 自带螺母 |
-| Jumper wires |  | 4 |  |  |
+|  **零件** | **规格** | **数量/Jetbot** | **数量/副** | **成本** | **购买链接** |
+| --- | --: | --: | --: | --- | --- |
+| Adhesive pads |  | 2 |  |  | 没用上 |
+| M2 screw | M2x8mm | 16 | 20 | 4.6 | [Taobao](https://detail.tmall.com/item.htm?id=19695776737&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk9e374) |
+| M2 screw | M2x10mm | 4 | 20 | 4.80 | [Taobao](https://detail.tmall.com/item.htm?id=19695776737&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk9e374) |
+| M2 nut | M2 | 4 | 50 | 1.50 | [Taobao](https://detail.tmall.com/item.htm?id=19638592849&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk9596d) |
+| M2 washer | M2x5x1.0 | 20 | 50 | 2.00 | [Taobao](https://detail.tmall.com/item.htm?id=16746707878&spm=a1z09.2.0.0.a9c92e8drlTFNF&_u=h26j0uk91cad) |
+| M3 screw | M3x25mm | 4 | 4 | N/A | TT motor 自带螺丝 |
+| M3 nut | M3 | 4 | 4 | N/A | TT motor 自带螺母 |
+| Jumper wires | Female-female, ~20cm | 4 | 10 | 3.00 | [Taobao](https://item.taobao.com/item.htm?spm=a1z09.2.0.0.607c2e8dvzcHba&id=2510997233&_u=p26j0uk963c2) |
